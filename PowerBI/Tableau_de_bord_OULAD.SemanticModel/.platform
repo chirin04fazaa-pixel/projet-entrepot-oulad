@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "SemanticModel",
+    "displayName": "Tableau_de_bord_OULAD"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "8f319ea3-8b7c-48c5-85b6-b15713f41e66"
+  }
+}

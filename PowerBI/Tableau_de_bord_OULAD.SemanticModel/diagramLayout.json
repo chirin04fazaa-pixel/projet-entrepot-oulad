@@ -1,0 +1,130 @@
+{
+  "version": "1.1.0",
+  "diagrams": [
+    {
+      "ordinal": 0,
+      "scrollPosition": {
+        "x": 0,
+        "y": 0
+      },
+      "nodes": [
+        {
+          "location": {
+            "x": 299.40577308594692,
+            "y": 799.40847922471517
+          },
+          "nodeIndex": "DIM_AGE",
+          "size": {
+            "height": 176,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 585.38039901628269,
+            "y": 680.93746800367194
+          },
+          "nodeIndex": "DIM_ETUDIANT",
+          "size": {
+            "height": 176,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 544.93497553641282,
+            "y": -50
+          },
+          "nodeIndex": "DIM_MODULE",
+          "size": {
+            "height": 200,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 50,
+            "y": 571.00642203344933
+          },
+          "nodeIndex": "DIM_NIVEAU_ETUDE",
+          "size": {
+            "height": 176,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 119.66608552093203,
+            "y": 326.679426250074
+          },
+          "nodeIndex": "DIM_NIVEAU_SOCIO",
+          "size": {
+            "height": 176,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 710.72268102602675,
+            "y": 475.1121785260018
+          },
+          "nodeIndex": "DIM_REGION",
+          "size": {
+            "height": 152,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 259.3073249162984,
+            "y": 98.6945455434211
+          },
+          "nodeIndex": "DIM_RESULTAT",
+          "size": {
+            "height": 176,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 710.70707345735855,
+            "y": 216.82727920086779
+          },
+          "nodeIndex": "DIM_SESSION",
+          "size": {
+            "height": 200,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 423.61964964625975,
+            "y": 327.8253166401218
+          },
+          "nodeIndex": "FAIT_PARCOURS_ETUDIANT",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        }
+      ],
+      "name": "Toutes les tables",
+      "zoomValue": 100,
+      "pinKeyFieldsToTop": false,
+      "showExtraHeaderInfo": false,
+      "hideKeyFieldsWhenCollapsed": false,
+      "tablesLocked": false
+    }
+  ],
+  "selectedDiagram": "Toutes les tables",
+  "defaultDiagram": "Toutes les tables"
+}

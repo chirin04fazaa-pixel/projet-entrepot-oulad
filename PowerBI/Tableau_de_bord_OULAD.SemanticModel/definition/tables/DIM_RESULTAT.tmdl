@@ -1,0 +1,40 @@
+table DIM_RESULTAT
+	lineageTag: d58f9ab7-d782-47ba-9d3b-b8905995878a
+
+	column sk_resultat
+		dataType: int64
+		isHidden
+		lineageTag: ae45c5fb-4684-4eea-adc3-53f38e434d6f
+		summarizeBy: none
+		sourceColumn: sk_resultat
+
+	column final_result
+		dataType: string
+		lineageTag: b7be9e70-5c50-4d46-926e-b680972ff1f7
+		summarizeBy: none
+		sourceColumn: final_result
+		sortByColumn: ordre_tri
+
+	column categorie
+		dataType: string
+		lineageTag: 761db71a-8bab-4c30-856b-4cd540e1a415
+		summarizeBy: none
+		sourceColumn: categorie
+
+	column ordre_tri
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 64e5e6f0-f38b-42a8-91ae-0af2dd453085
+		summarizeBy: none
+		sourceColumn: ordre_tri
+
+	partition DIM_RESULTAT = m
+		mode: import
+		source =
+				let
+				    Source = Sql.Database("localhost", "OULAD_DW"),
+				    Donnees = Source{[Schema="dbo",Item="DIM_RESULTAT"]}[Data]
+				in
+				    Donnees
+

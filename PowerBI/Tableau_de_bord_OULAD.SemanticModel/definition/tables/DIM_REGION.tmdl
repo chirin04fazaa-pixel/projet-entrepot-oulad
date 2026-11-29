@@ -1,0 +1,31 @@
+table DIM_REGION
+	lineageTag: bc66afda-c810-41a9-8193-f248e9a5461a
+
+	column sk_region
+		dataType: int64
+		isHidden
+		lineageTag: 4c8ac74a-057d-4fd8-bcc8-232600711fa0
+		summarizeBy: none
+		sourceColumn: sk_region
+
+	column nom_region
+		dataType: string
+		lineageTag: 46b40201-b40f-4749-bdc0-bdeb88faa55f
+		summarizeBy: none
+		sourceColumn: nom_region
+
+	column pays
+		dataType: string
+		lineageTag: 6333ab20-e3e9-402c-82c1-bd5e721343c9
+		summarizeBy: none
+		sourceColumn: pays
+
+	partition DIM_REGION = m
+		mode: import
+		source =
+				let
+				    Source = Sql.Database("localhost", "OULAD_DW"),
+				    Donnees = Source{[Schema="dbo",Item="DIM_REGION"]}[Data]
+				in
+				    Donnees
+

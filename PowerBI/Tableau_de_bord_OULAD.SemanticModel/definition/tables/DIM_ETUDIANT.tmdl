@@ -1,0 +1,38 @@
+table DIM_ETUDIANT
+	lineageTag: c265f603-621e-49c3-a53f-3c3b13984919
+
+	column sk_etudiant
+		dataType: int64
+		isHidden
+		lineageTag: 30beb55b-6d33-4180-80cc-8e1479bd5b75
+		summarizeBy: none
+		sourceColumn: sk_etudiant
+
+	column id_student
+		dataType: int64
+		formatString: 0
+		lineageTag: c9be1b3e-5167-49d9-9562-b4fad0fcac16
+		summarizeBy: none
+		sourceColumn: id_student
+
+	column genre
+		dataType: string
+		lineageTag: c4b02e01-3457-45bb-82e9-be2c12184bce
+		summarizeBy: none
+		sourceColumn: genre
+
+	column handicap
+		dataType: string
+		lineageTag: 80a5dc82-8f9c-43d1-b608-a77e2d5c90d5
+		summarizeBy: none
+		sourceColumn: handicap
+
+	partition DIM_ETUDIANT = m
+		mode: import
+		source =
+				let
+				    Source = Sql.Database("localhost", "OULAD_DW"),
+				    Donnees = Source{[Schema="dbo",Item="DIM_ETUDIANT"]}[Data]
+				in
+				    Donnees
+

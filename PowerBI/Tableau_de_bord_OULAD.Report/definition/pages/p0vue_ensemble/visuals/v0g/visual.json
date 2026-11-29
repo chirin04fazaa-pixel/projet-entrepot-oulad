@@ -1,0 +1,80 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "name": "v0g",
+  "position": {
+    "x": 20,
+    "y": 160,
+    "z": 6,
+    "height": 540,
+    "width": 560,
+    "tabOrder": 6
+  },
+  "visual": {
+    "visualType": "donutChart",
+    "query": {
+      "queryState": {
+        "Category": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "DIM_RESULTAT"
+                    }
+                  },
+                  "Property": "categorie"
+                }
+              },
+              "nativeQueryRef": "categorie",
+              "active": true,
+              "queryRef": "DIM_RESULTAT.categorie"
+            }
+          ]
+        },
+        "Y": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "FAIT_PARCOURS_ETUDIANT"
+                    }
+                  },
+                  "Property": "Nb inscriptions"
+                }
+              },
+              "nativeQueryRef": "Nb inscriptions",
+              "active": true,
+              "queryRef": "FAIT_PARCOURS_ETUDIANT.Nb inscriptions"
+            }
+          ]
+        }
+      }
+    },
+    "drillFilterOtherVisuals": true,
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Répartition des inscriptions : réussite, échec, abandon'"
+                }
+              }
+            },
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

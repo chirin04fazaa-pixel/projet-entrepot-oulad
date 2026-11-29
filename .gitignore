@@ -1,0 +1,16 @@
+# Données brutes OULAD : trop lourdes pour GitHub (studentVle.csv = 433 Mo)
+*.csv
+*.zip
+
+# Fichiers générés par SQL Server Data Tools
+SSIS/OULAD_ETL/bin/
+SSIS/OULAD_ETL/obj/
+*.dtproj.user
+*.suo
+
+# Fichiers locaux de Power BI (cache, paramètres de sécurité de ce PC)
+PowerBI/**/.pbi/localSettings.json
+PowerBI/**/.pbi/cache.abf
+
+# Divers
+*.log

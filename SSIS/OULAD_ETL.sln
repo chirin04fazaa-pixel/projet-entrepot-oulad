@@ -1,0 +1,17 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 11.00
+# Visual Studio 2010
+Project("{159641D6-6404-4A2A-AE62-294DE0FE8301}") = "OULAD_ETL", "OULAD_ETL\OULAD_ETL.dtproj", "{08A4B804-F429-4B0A-AA8C-2E5B82755F80}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Development|Default = Development|Default
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{08A4B804-F429-4B0A-AA8C-2E5B82755F80}.Development|Default.ActiveCfg = Development
+		{08A4B804-F429-4B0A-AA8C-2E5B82755F80}.Development|Default.Build.0 = Development
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+EndGlobal

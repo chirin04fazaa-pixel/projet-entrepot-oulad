@@ -1,0 +1,41 @@
+table DIM_AGE
+	lineageTag: c54df818-f4d0-41cf-9e64-02e1cdf33e79
+
+	column sk_age
+		dataType: int64
+		isHidden
+		lineageTag: 94ba8d84-e963-43af-b493-cb25c493548a
+		summarizeBy: none
+		sourceColumn: sk_age
+
+	column tranche_age
+		dataType: string
+		lineageTag: 68b050b6-857b-435e-9b14-d8896917a4c7
+		summarizeBy: none
+		sourceColumn: tranche_age
+		sortByColumn: ordre_tri
+
+	column libelle
+		dataType: string
+		lineageTag: 5cc5d01e-28ab-4d93-b29f-54e70c764262
+		summarizeBy: none
+		sourceColumn: libelle
+		sortByColumn: ordre_tri
+
+	column ordre_tri
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: a5f5e192-b37f-49a4-a989-77e312d1571d
+		summarizeBy: none
+		sourceColumn: ordre_tri
+
+	partition DIM_AGE = m
+		mode: import
+		source =
+				let
+				    Source = Sql.Database("localhost", "OULAD_DW"),
+				    Donnees = Source{[Schema="dbo",Item="DIM_AGE"]}[Data]
+				in
+				    Donnees
+

@@ -1,0 +1,97 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "name": "v0h",
+  "position": {
+    "x": 600,
+    "y": 160,
+    "z": 7,
+    "height": 360,
+    "width": 660,
+    "tabOrder": 7
+  },
+  "visual": {
+    "visualType": "clusteredColumnChart",
+    "query": {
+      "queryState": {
+        "Category": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "DIM_RESULTAT"
+                    }
+                  },
+                  "Property": "final_result"
+                }
+              },
+              "queryRef": "DIM_RESULTAT.final_result",
+              "nativeQueryRef": "final_result",
+              "active": true
+            }
+          ]
+        },
+        "Y": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "FAIT_PARCOURS_ETUDIANT"
+                    }
+                  },
+                  "Property": "Nb inscriptions"
+                }
+              },
+              "queryRef": "FAIT_PARCOURS_ETUDIANT.Nb inscriptions",
+              "nativeQueryRef": "Nb inscriptions",
+              "active": true
+            }
+          ]
+        }
+      },
+      "sortDefinition": {
+        "sort": [
+          {
+            "field": {
+              "Column": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "DIM_RESULTAT"
+                  }
+                },
+                "Property": "final_result"
+              }
+            },
+            "direction": "Ascending"
+          }
+        ]
+      }
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Nombre d''inscriptions par résultat final'"
+                }
+              }
+            },
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

@@ -1,0 +1,40 @@
+table DIM_NIVEAU_SOCIO
+	lineageTag: 72c7253f-f5ee-4a54-8f2e-cd195e8379c8
+
+	column sk_imd
+		dataType: int64
+		isHidden
+		lineageTag: efe591c6-870f-4cd7-a430-3c451823e003
+		summarizeBy: none
+		sourceColumn: sk_imd
+
+	column imd_band
+		dataType: string
+		lineageTag: f0a619e0-8e4c-4486-b4b1-9544305eebff
+		summarizeBy: none
+		sourceColumn: imd_band
+		sortByColumn: ordre_tri
+
+	column niveau
+		dataType: string
+		lineageTag: 3cf3858b-8d84-4734-8b51-3055598f85be
+		summarizeBy: none
+		sourceColumn: niveau
+
+	column ordre_tri
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 7e9fc250-e53a-424e-ab39-e685621245a7
+		summarizeBy: none
+		sourceColumn: ordre_tri
+
+	partition DIM_NIVEAU_SOCIO = m
+		mode: import
+		source =
+				let
+				    Source = Sql.Database("localhost", "OULAD_DW"),
+				    Donnees = Source{[Schema="dbo",Item="DIM_NIVEAU_SOCIO"]}[Data]
+				in
+				    Donnees
+

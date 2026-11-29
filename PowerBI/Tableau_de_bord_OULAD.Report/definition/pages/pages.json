@@ -1,0 +1,13 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/pagesMetadata/1.1.0/schema.json",
+  "pageOrder": [
+    "p0vue_ensemble",
+    "p1profils_risque",
+    "p2detection_precoce",
+    "p3engagement",
+    "p4performance",
+    "p5modules_sessions",
+    "p6socio_geo"
+  ],
+  "activePageName": "p6socio_geo"
+}

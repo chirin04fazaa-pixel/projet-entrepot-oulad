@@ -1,0 +1,40 @@
+table DIM_NIVEAU_ETUDE
+	lineageTag: af943f32-1872-4757-9178-b040faf1b692
+
+	column sk_niveau
+		dataType: int64
+		isHidden
+		lineageTag: 04387d0d-ceda-471b-a9ee-9d27f7492438
+		summarizeBy: none
+		sourceColumn: sk_niveau
+
+	column niveau_etude
+		dataType: string
+		lineageTag: a5dc48ed-93b0-49e9-9f27-716814c07a3d
+		summarizeBy: none
+		sourceColumn: niveau_etude
+		sortByColumn: rang
+
+	column rang
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: c325dd65-b104-4eee-9d99-aa285abaf7af
+		summarizeBy: none
+		sourceColumn: rang
+
+	column categorie
+		dataType: string
+		lineageTag: 43b24b96-c3d9-4e69-9fd5-c6a2310cc510
+		summarizeBy: none
+		sourceColumn: categorie
+
+	partition DIM_NIVEAU_ETUDE = m
+		mode: import
+		source =
+				let
+				    Source = Sql.Database("localhost", "OULAD_DW"),
+				    Donnees = Source{[Schema="dbo",Item="DIM_NIVEAU_ETUDE"]}[Data]
+				in
+				    Donnees
+

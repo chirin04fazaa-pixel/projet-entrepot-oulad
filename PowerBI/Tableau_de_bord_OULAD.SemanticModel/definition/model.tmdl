@@ -1,0 +1,27 @@
+model Model
+	culture: fr-FR
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	sourceQueryCulture: fr-TN
+	valueFilterBehavior: independent
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+
+annotation __PBI_TimeIntelligenceEnabled = 1
+
+annotation PBI_ProTooling = ["DevMode"]
+
+annotation PBI_QueryOrder = ["DIM_AGE","DIM_ETUDIANT","DIM_MODULE","DIM_NIVEAU_ETUDE","DIM_NIVEAU_SOCIO","DIM_REGION","DIM_RESULTAT","DIM_SESSION","FAIT_PARCOURS_ETUDIANT"]
+
+ref table DIM_AGE
+ref table DIM_ETUDIANT
+ref table DIM_MODULE
+ref table DIM_NIVEAU_ETUDE
+ref table DIM_NIVEAU_SOCIO
+ref table DIM_REGION
+ref table DIM_RESULTAT
+ref table DIM_SESSION
+ref table FAIT_PARCOURS_ETUDIANT
+
+ref cultureInfo fr-FR
+

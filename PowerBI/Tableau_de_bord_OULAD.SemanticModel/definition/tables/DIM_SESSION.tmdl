@@ -1,0 +1,44 @@
+table DIM_SESSION
+	lineageTag: 09cc1263-734e-426a-89eb-c085b6d159d2
+
+	column sk_session
+		dataType: int64
+		isHidden
+		lineageTag: b2550f0f-46cc-4f16-a18a-a1e834ac39fa
+		summarizeBy: none
+		sourceColumn: sk_session
+
+	column code_presentation
+		dataType: string
+		lineageTag: 8fea8082-8236-422a-8a07-db935996876b
+		summarizeBy: none
+		sourceColumn: code_presentation
+
+	column annee
+		dataType: int64
+		formatString: 0
+		lineageTag: b0038c83-db5b-4d0e-b224-9e0a4e88bfcb
+		summarizeBy: none
+		sourceColumn: annee
+
+	column semestre
+		dataType: string
+		lineageTag: d42f7ca0-cef4-4f02-8410-186cfbf446d0
+		summarizeBy: none
+		sourceColumn: semestre
+
+	column mois_debut
+		dataType: string
+		lineageTag: 177675f9-3da9-49fa-9c8d-a844d7d47dcb
+		summarizeBy: none
+		sourceColumn: mois_debut
+
+	partition DIM_SESSION = m
+		mode: import
+		source =
+				let
+				    Source = Sql.Database("localhost", "OULAD_DW"),
+				    Donnees = Source{[Schema="dbo",Item="DIM_SESSION"]}[Data]
+				in
+				    Donnees
+

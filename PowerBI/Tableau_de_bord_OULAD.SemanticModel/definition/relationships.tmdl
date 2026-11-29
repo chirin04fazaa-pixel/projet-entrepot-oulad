@@ -1,0 +1,32 @@
+relationship 01b811f6-e796-4a35-8880-86eff5c7f7f6
+	fromColumn: FAIT_PARCOURS_ETUDIANT.sk_etudiant
+	toColumn: DIM_ETUDIANT.sk_etudiant
+
+relationship f85d8d9d-8f9c-4c40-b7f1-ce28a1064b6b
+	fromColumn: FAIT_PARCOURS_ETUDIANT.sk_age
+	toColumn: DIM_AGE.sk_age
+
+relationship 9d5b6cbb-2553-46ce-9267-a3a6c97d0fd7
+	fromColumn: FAIT_PARCOURS_ETUDIANT.sk_niveau
+	toColumn: DIM_NIVEAU_ETUDE.sk_niveau
+
+relationship dfde6ada-48b9-46e3-bcc4-1eb2d713a179
+	fromColumn: FAIT_PARCOURS_ETUDIANT.sk_module
+	toColumn: DIM_MODULE.sk_module
+
+relationship df7c7e61-7f3f-4792-9587-0702a8ace896
+	fromColumn: FAIT_PARCOURS_ETUDIANT.sk_session
+	toColumn: DIM_SESSION.sk_session
+
+relationship 822254a2-575f-43ce-8f2b-3250d6a19e39
+	fromColumn: FAIT_PARCOURS_ETUDIANT.sk_region
+	toColumn: DIM_REGION.sk_region
+
+relationship 79665528-4956-4970-9a1c-bc999c27e381
+	fromColumn: FAIT_PARCOURS_ETUDIANT.sk_imd
+	toColumn: DIM_NIVEAU_SOCIO.sk_imd
+
+relationship bffbbbb2-5b01-4b68-b0e7-f07b1ce6bca2
+	fromColumn: FAIT_PARCOURS_ETUDIANT.sk_resultat
+	toColumn: DIM_RESULTAT.sk_resultat
+

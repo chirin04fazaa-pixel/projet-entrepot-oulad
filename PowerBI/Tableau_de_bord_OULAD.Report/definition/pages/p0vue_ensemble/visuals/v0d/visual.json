@@ -1,0 +1,39 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "name": "v0d",
+  "position": {
+    "x": 650,
+    "y": 20,
+    "z": 3,
+    "height": 120,
+    "width": 200,
+    "tabOrder": 3
+  },
+  "visual": {
+    "visualType": "card",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "FAIT_PARCOURS_ETUDIANT"
+                    }
+                  },
+                  "Property": "Taux réussite"
+                }
+              },
+              "nativeQueryRef": "Taux réussite",
+              "active": true,
+              "queryRef": "FAIT_PARCOURS_ETUDIANT.Taux réussite"
+            }
+          ]
+        }
+      }
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

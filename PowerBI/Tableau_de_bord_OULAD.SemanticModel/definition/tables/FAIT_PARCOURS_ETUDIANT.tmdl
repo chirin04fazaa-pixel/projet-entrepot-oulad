@@ -1,0 +1,286 @@
+table FAIT_PARCOURS_ETUDIANT
+	lineageTag: e64acd66-dca8-4ef0-8bdd-818aed6dca61
+
+	measure 'Nb inscriptions' = COUNTROWS(FAIT_PARCOURS_ETUDIANT)
+		formatString: #,0
+		displayFolder: Indicateurs
+		lineageTag: a3d43b32-63fb-42a2-ae42-6086e08c024d
+
+	measure 'Nb étudiants' = DISTINCTCOUNT(FAIT_PARCOURS_ETUDIANT[sk_etudiant])
+		formatString: #,0
+		displayFolder: Indicateurs
+		lineageTag: 736c060d-9427-48a1-ba65-209a40942709
+
+	measure 'Nb abandons' = CALCULATE([Nb inscriptions], DIM_RESULTAT[categorie] = "Abandon")
+		formatString: #,0
+		displayFolder: Indicateurs
+		lineageTag: 73069102-e786-47c7-a6ca-9ee25909f996
+
+	measure 'Taux abandon' = DIVIDE([Nb abandons], [Nb inscriptions])
+		formatString: 0.0%
+		displayFolder: Indicateurs
+		lineageTag: 41edf7c1-1558-41aa-9cd7-deacbada8ad8
+
+	measure 'Taux réussite' = DIVIDE(CALCULATE([Nb inscriptions], DIM_RESULTAT[categorie] = "Réussite"), [Nb inscriptions])
+		formatString: 0.0%
+		displayFolder: Indicateurs
+		lineageTag: 7d073704-49b4-4bb8-912d-2eb14612660e
+
+	measure 'Taux échec' = DIVIDE(CALCULATE([Nb inscriptions], DIM_RESULTAT[categorie] = "Échec"), [Nb inscriptions])
+		formatString: 0.0%
+		displayFolder: Indicateurs
+		lineageTag: 40ce9475-8da0-4744-a373-d3cc2cd8ae43
+
+	measure 'Clics moyens' = AVERAGE(FAIT_PARCOURS_ETUDIANT[nb_clics_total])
+		formatString: #,0
+		displayFolder: Indicateurs
+		lineageTag: a466eccf-9826-4506-b6f3-d8aab630bd34
+
+	measure 'Jours actifs moyens' = AVERAGE(FAIT_PARCOURS_ETUDIANT[nb_jours_actifs])
+		formatString: 0.0
+		displayFolder: Indicateurs
+		lineageTag: cae5b3e0-2eb8-4b24-ae7c-e7b8b3802d63
+
+	measure 'Clics 4 premières semaines (moy)' = AVERAGE(FAIT_PARCOURS_ETUDIANT[nb_clics_4_premieres_semaines])
+		formatString: #,0
+		displayFolder: Indicateurs
+		lineageTag: 4db39d22-a1fa-45f9-97ac-11293d9987fd
+
+	measure 'Clics quiz (moy)' = AVERAGE(FAIT_PARCOURS_ETUDIANT[nb_clics_quiz])
+		formatString: #,0
+		displayFolder: Indicateurs
+		lineageTag: 704bf709-64d7-44c4-ae85-ffd2d9f333ba
+
+	measure 'Clics forum (moy)' = AVERAGE(FAIT_PARCOURS_ETUDIANT[nb_clics_forum])
+		formatString: #,0
+		displayFolder: Indicateurs
+		lineageTag: d8b728f4-82d6-461e-a112-70652bd3c556
+
+	measure 'Score moyen' = AVERAGE(FAIT_PARCOURS_ETUDIANT[score_moyen])
+		formatString: 0.0
+		displayFolder: Indicateurs
+		lineageTag: 4fe949b4-b2c1-4a38-b9d3-e396df55d39a
+
+	measure 'Score pondéré moyen' = AVERAGE(FAIT_PARCOURS_ETUDIANT[score_pondere])
+		formatString: 0.0
+		displayFolder: Indicateurs
+		lineageTag: a8514881-5078-4394-be3e-19a517ef12c0
+
+	measure 'Taux de soumission' = DIVIDE(SUM(FAIT_PARCOURS_ETUDIANT[nb_evaluations_soumises]), SUM(FAIT_PARCOURS_ETUDIANT[nb_evaluations_prevues]))
+		formatString: 0.0%
+		displayFolder: Indicateurs
+		lineageTag: 757565c8-a116-45df-84da-3b01b506b47d
+
+	measure 'Taux échec évaluations' = DIVIDE(SUM(FAIT_PARCOURS_ETUDIANT[nb_evaluations_echouees]), SUM(FAIT_PARCOURS_ETUDIANT[nb_evaluations_soumises]))
+		formatString: 0.0%
+		displayFolder: Indicateurs
+		lineageTag: 82fb3ee9-58c9-435c-a4c2-723325493311
+
+	measure 'Retard moyen (jours)' = AVERAGE(FAIT_PARCOURS_ETUDIANT[retard_moyen_soumission_jours])
+		formatString: 0.0
+		displayFolder: Indicateurs
+		lineageTag: ce3673fa-8dd4-411f-bf95-1843fbed7514
+
+	measure 'Jour moyen de désinscription' = AVERAGE(FAIT_PARCOURS_ETUDIANT[jour_desinscription])
+		formatString: 0
+		displayFolder: Indicateurs
+		lineageTag: 1d1c4f9b-57db-4c0a-8631-0ab68fc910d6
+
+	measure 'Durée moyenne de participation (jours)' = AVERAGE(FAIT_PARCOURS_ETUDIANT[duree_participation_jours])
+		formatString: 0
+		displayFolder: Indicateurs
+		lineageTag: c6978d2a-f6f6-4d9f-badf-0d44e3b2c068
+
+	column sk_etudiant
+		dataType: int64
+		isHidden
+		lineageTag: 3a6a4bfe-18d3-4c3c-9fc6-f385c50a2386
+		summarizeBy: none
+		sourceColumn: sk_etudiant
+
+	column sk_age
+		dataType: int64
+		isHidden
+		lineageTag: 2a5bcdc0-936b-4bb2-bef4-dd9b4bfde29b
+		summarizeBy: none
+		sourceColumn: sk_age
+
+	column sk_niveau
+		dataType: int64
+		isHidden
+		lineageTag: d490a384-5a6a-463a-84e2-0b712ab8fe50
+		summarizeBy: none
+		sourceColumn: sk_niveau
+
+	column sk_module
+		dataType: int64
+		isHidden
+		lineageTag: fc16804a-c420-4124-a0cc-21427d0eec36
+		summarizeBy: none
+		sourceColumn: sk_module
+
+	column sk_session
+		dataType: int64
+		isHidden
+		lineageTag: 898c08e6-2522-4b68-b6e0-68c738069cc5
+		summarizeBy: none
+		sourceColumn: sk_session
+
+	column sk_region
+		dataType: int64
+		isHidden
+		lineageTag: c3a46fd4-1da3-43f0-835a-4afc9a78b88d
+		summarizeBy: none
+		sourceColumn: sk_region
+
+	column sk_imd
+		dataType: int64
+		isHidden
+		lineageTag: b363d6cd-33c3-4ea2-ad3c-29bc2e8ea206
+		summarizeBy: none
+		sourceColumn: sk_imd
+
+	column sk_resultat
+		dataType: int64
+		isHidden
+		lineageTag: 9d2d351e-176e-493d-a232-a0960049ea57
+		summarizeBy: none
+		sourceColumn: sk_resultat
+
+	column nb_clics_total
+		dataType: int64
+		formatString: 0
+		lineageTag: ef7edb15-dc15-4c53-a0d2-7fe6438ccd61
+		summarizeBy: sum
+		sourceColumn: nb_clics_total
+
+	column nb_jours_actifs
+		dataType: int64
+		formatString: 0
+		lineageTag: ad0ec71c-d635-4583-b503-0426c796fd68
+		summarizeBy: sum
+		sourceColumn: nb_jours_actifs
+
+	column nb_ressources_consultees
+		dataType: int64
+		formatString: 0
+		lineageTag: baac5b5d-e49c-4c01-84e0-d0ffcaf43f6b
+		summarizeBy: sum
+		sourceColumn: nb_ressources_consultees
+
+	column nb_clics_avant_debut
+		dataType: int64
+		formatString: 0
+		lineageTag: 2b9461c3-f92a-4391-b189-5de301ec1098
+		summarizeBy: sum
+		sourceColumn: nb_clics_avant_debut
+
+	column nb_clics_4_premieres_semaines
+		dataType: int64
+		formatString: 0
+		lineageTag: a638b746-5c0d-45b0-9b6c-8e6f75d261b9
+		summarizeBy: sum
+		sourceColumn: nb_clics_4_premieres_semaines
+
+	column nb_clics_quiz
+		dataType: int64
+		formatString: 0
+		lineageTag: f5f881f3-eb81-4adf-9b22-f65eb82745d7
+		summarizeBy: sum
+		sourceColumn: nb_clics_quiz
+
+	column nb_clics_forum
+		dataType: int64
+		formatString: 0
+		lineageTag: 2e97c5d7-c69a-4ffe-a441-4e603668270f
+		summarizeBy: sum
+		sourceColumn: nb_clics_forum
+
+	column nb_evaluations_prevues
+		dataType: int64
+		formatString: 0
+		lineageTag: 8ee3b38c-040e-4b70-81f6-b26da9b8c82c
+		summarizeBy: sum
+		sourceColumn: nb_evaluations_prevues
+
+	column nb_evaluations_soumises
+		dataType: int64
+		formatString: 0
+		lineageTag: 5f6dc9dc-4af8-4174-ba8a-5e507bfc88d9
+		summarizeBy: sum
+		sourceColumn: nb_evaluations_soumises
+
+	column nb_evaluations_echouees
+		dataType: int64
+		formatString: 0
+		lineageTag: 43d17b26-1157-4043-87cd-595fdee9750e
+		summarizeBy: sum
+		sourceColumn: nb_evaluations_echouees
+
+	column score_moyen
+		dataType: double
+		formatString: 0.00
+		lineageTag: 49590a74-c471-4b77-8185-fca017d3804a
+		summarizeBy: sum
+		sourceColumn: score_moyen
+
+	column score_pondere
+		dataType: double
+		formatString: 0.00
+		lineageTag: 48b63f5e-6a5c-4d7b-975d-0fe49b2a6b1a
+		summarizeBy: sum
+		sourceColumn: score_pondere
+
+	column retard_moyen_soumission_jours
+		dataType: double
+		formatString: 0.00
+		lineageTag: d33edfc8-3526-450b-82c5-2b1c70e6bacf
+		summarizeBy: sum
+		sourceColumn: retard_moyen_soumission_jours
+
+	column jour_inscription
+		dataType: int64
+		formatString: 0
+		lineageTag: bca16fb3-b59c-4640-9f84-54550a8eb7b3
+		summarizeBy: none
+		sourceColumn: jour_inscription
+
+	column jour_desinscription
+		dataType: int64
+		formatString: 0
+		lineageTag: 42607af8-47c5-4188-a7de-5b78b3a2181b
+		summarizeBy: none
+		sourceColumn: jour_desinscription
+
+	column duree_participation_jours
+		dataType: int64
+		formatString: 0
+		lineageTag: c85a808d-e82d-4150-a15e-4749291a5f48
+		summarizeBy: sum
+		sourceColumn: duree_participation_jours
+
+	column nb_tentatives_precedentes
+		dataType: int64
+		formatString: 0
+		lineageTag: c1b44de8-06b5-40eb-808d-aef19a4e9965
+		summarizeBy: sum
+		sourceColumn: nb_tentatives_precedentes
+
+	column credits_etudies
+		dataType: int64
+		formatString: 0
+		lineageTag: 23ce0ae8-3a2a-4b46-8026-0129e1cb8cb8
+		summarizeBy: sum
+		sourceColumn: credits_etudies
+
+	partition FAIT_PARCOURS_ETUDIANT = m
+		mode: import
+		source =
+				let
+				    Source = Sql.Database("localhost", "OULAD_DW"),
+				    Donnees = Source{[Schema="dbo",Item="FAIT_PARCOURS_ETUDIANT"]}[Data]
+				in
+				    Donnees
+
+	annotation PBI_ResultType = Table
+
