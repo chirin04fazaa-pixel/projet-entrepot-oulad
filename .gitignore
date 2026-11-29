@@ -14,3 +14,6 @@ PowerBI/**/.pbi/cache.abf
 
 # Divers
 *.log
+
+# Export PDF du rapport
+Rapport*.pdf
