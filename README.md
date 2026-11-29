@@ -47,6 +47,4 @@ Prérequis : SQL Server 2012 (instance par défaut), SSMS, SQL Server Data Tools
 5. Exécuter `02_Chargement_DW` (environ 7 min) : 32 593 lignes dans le fait.
 6. Ouvrir `PowerBI/Tableau_de_bord_OULAD.pbix` et cliquer sur **Actualiser**.
 
-## Groupe
 
-[Étudiant 1] · [Étudiant 2] · [Étudiant 3] · [Étudiant 4] · [Étudiant 5]
